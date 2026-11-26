@@ -1,0 +1,95 @@
+{
+  "_note": "检测规则：uninstall/lnk/appx 是不区分大小写的正则，匹配卸载项 DisplayName、开始菜单快捷方式名、MSIX 包名。paths 支持 %ENV% 变量。proc 是进程名（不带 .exe）。",
+  "apps": [
+    {
+      "id": "chatgpt", "name": "ChatGPT", "group": "chat", "vendor": "OpenAI",
+      "site": "https://chatgpt.com", "download": "https://chatgpt.com/download", "web": "https://chatgpt.com",
+      "match": { "uninstall": "^ChatGPT$", "appx": "^OpenAI\\.ChatGPT", "lnk": "^ChatGPT$", "proc": ["ChatGPT"] }
+    },
+    {
+      "id": "claude", "name": "Claude", "group": "chat", "vendor": "Anthropic",
+      "site": "https://claude.ai", "download": "https://claude.ai/download", "web": "https://claude.ai",
+      "match": { "uninstall": "^Claude$", "appx": "^(Claude|AnthropicPBC\\.Claude)", "lnk": "^Claude$",
+        "paths": ["%LOCALAPPDATA%\\AnthropicClaude\\claude.exe"], "proc": ["claude"] }
+    },
+    {
+      "id": "gemini", "name": "Gemini", "group": "chat", "vendor": "Google",
+      "site": "https://gemini.google.com", "download": "https://gemini.google/desktop/", "web": "https://gemini.google.com",
+      "match": { "uninstall": "^(Google )?Gemini$", "appx": "^Google\\.Gemini", "lnk": "^(Google )?Gemini$", "proc": ["Gemini"] }
+    },
+    {
+      "id": "grok", "name": "Grok", "group": "chat", "vendor": "xAI",
+      "site": "https://grok.com", "download": "https://grok.com", "web": "https://grok.com",
+      "noDesktop": "xAI 目前没有正式的 Windows 客户端，用网页版即可。网上叫 Grok.exe 的安装包多半不是官方的。",
+      "match": { "uninstall": "^Grok$", "appx": "^xAI\\.Grok", "lnk": "^Grok$", "proc": ["Grok"] }
+    },
+    {
+      "id": "copilot", "name": "Copilot", "group": "chat", "vendor": "Microsoft",
+      "site": "https://copilot.microsoft.com", "download": "https://www.microsoft.com/microsoft-copilot/for-individuals/do-more-with-ai/download-copilot-app",
+      "web": "https://copilot.microsoft.com",
+      "match": { "uninstall": "^(Microsoft )?Copilot$", "appx": "^Microsoft\\.Copilot$", "lnk": "^(Microsoft )?Copilot$",
+        "paths": ["%ProgramFiles(x86)%\\Microsoft\\Copilot\\Application\\copilotapp.exe"], "proc": ["copilotapp", "Copilot"] }
+    },
+    {
+      "id": "doubao", "name": "豆包", "group": "chat", "vendor": "字节跳动",
+      "site": "https://www.doubao.com", "download": "https://www.doubao.com/download/desktop", "web": "https://www.doubao.com/chat/",
+      "match": { "uninstall": "^(豆包|Doubao)$", "lnk": "^(豆包|Doubao)$",
+        "paths": ["%LOCALAPPDATA%\\Doubao\\Application\\Doubao.exe"], "proc": ["Doubao"] }
+    },
+    {
+      "id": "deepseek", "name": "DeepSeek", "group": "chat", "vendor": "深度求索",
+      "site": "https://www.deepseek.com", "download": "https://www.deepseek.com", "web": "https://chat.deepseek.com",
+      "desktopName": "DeepSeek Harness",
+      "match": { "uninstall": "^DeepSeek( Harness)?$", "lnk": "^DeepSeek( Harness)?$", "proc": ["DeepSeek Harness", "DeepSeek"] }
+    },
+    {
+      "id": "qianwen", "name": "千问", "group": "chat", "vendor": "阿里巴巴",
+      "site": "https://www.qianwen.com", "download": "https://www.qianwen.com", "web": "https://www.qianwen.com",
+      "match": { "uninstall": "^(千问|通义|通义千问|Qwen|Qianwen)$", "lnk": "^(千问|通义|通义千问|Qwen|Qianwen)$", "proc": ["Qianwen", "Tongyi", "Qwen"] }
+    },
+    {
+      "id": "kimi", "name": "Kimi", "group": "chat", "vendor": "月之暗面",
+      "site": "https://www.kimi.com", "download": "https://www.kimi.com/zh-cn/products/download", "web": "https://www.kimi.com",
+      "desktopName": "Kimi Work",
+      "match": { "uninstall": "^Kimi( Work| 智能助手)?$", "lnk": "^Kimi( Work| 智能助手)?$", "proc": ["Kimi", "Kimi Work"] }
+    },
+    {
+      "id": "wenxin", "name": "文心", "group": "chat", "vendor": "百度",
+      "site": "https://yiyan.baidu.com", "download": "https://yiyan.baidu.com", "web": "https://yiyan.baidu.com",
+      "match": { "uninstall": "^(文心|文心一言|文小言)$", "lnk": "^(文心|文心一言|文小言)$", "proc": ["Wenxin", "yiyan"] }
+    },
+    {
+      "id": "yuanbao", "name": "腾讯元宝", "group": "chat", "vendor": "腾讯",
+      "site": "https://yuanbao.tencent.com", "download": "https://yuanbao.tencent.com/download", "web": "https://yuanbao.tencent.com/chat",
+      "match": { "uninstall": "^(腾讯)?元宝$", "lnk": "^(腾讯)?元宝$", "proc": ["yuanbao", "Yuanbao"] }
+    },
+    {
+      "id": "zhipu", "name": "智谱清言", "group": "chat", "vendor": "智谱",
+      "site": "https://chatglm.cn", "download": "https://chatglm.cn", "web": "https://chatglm.cn",
+      "match": { "uninstall": "^(智谱清言|ChatGLM)$", "lnk": "^(智谱清言|ChatGLM)$", "proc": ["ChatGLM", "zhipuqingyan"] }
+    },
+
+    {
+      "id": "claude-code", "name": "Claude Code", "group": "dev", "vendor": "Anthropic",
+      "site": "https://www.anthropic.com/claude-code", "download": "https://docs.anthropic.com/en/docs/claude-code/setup",
+      "match": { "cli": "claude", "paths": ["%USERPROFILE%\\.local\\bin\\claude.exe"] }
+    },
+    {
+      "id": "codex", "name": "Codex", "group": "dev", "vendor": "OpenAI",
+      "site": "https://openai.com/codex", "download": "https://openai.com/codex",
+      "match": { "appx": "^OpenAI\\.Codex$", "uninstall": "^Codex$", "lnk": "^Codex$", "cli": "codex", "proc": ["Codex"] }
+    },
+    {
+      "id": "ollama", "name": "Ollama", "group": "dev", "vendor": "Ollama",
+      "site": "https://ollama.com", "download": "https://ollama.com/download/windows",
+      "match": { "uninstall": "^Ollama", "lnk": "^Ollama$",
+        "paths": ["%LOCALAPPDATA%\\Programs\\Ollama\\ollama app.exe"], "cli": "ollama", "proc": ["ollama app", "ollama"] }
+    },
+    {
+      "id": "lmstudio", "name": "LM Studio", "group": "dev", "vendor": "LM Studio",
+      "site": "https://lmstudio.ai", "download": "https://lmstudio.ai/download",
+      "match": { "uninstall": "^LM Studio", "lnk": "^LM Studio$",
+        "paths": ["%LOCALAPPDATA%\\Programs\\LM Studio\\LM Studio.exe", "%LOCALAPPDATA%\\Programs\\lm-studio\\LM Studio.exe"], "proc": ["LM Studio"] }
+    }
+  ]
+}
