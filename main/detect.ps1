@@ -27,10 +27,15 @@ $lnk = @(foreach ($d in $dirs) {
   }
 })
 
+# Start-menu apps by display name; MSIX ones have an AppID of the form PackageFamilyName!AppId.
+$start = @(Get-StartApps | Where-Object { $_.AppID -like '*!*' } | ForEach-Object {
+  [pscustomobject]@{ n = [string]$_.Name; id = [string]$_.AppID }
+})
+
 $cli = @{}
 foreach ($c in ($Clis -split ',' | Where-Object { $_ })) {
   $cmd = Get-Command $c -CommandType Application | Select-Object -First 1
   if ($cmd) { $cli[$c] = $cmd.Source }
 }
 
-[pscustomobject]@{ uninstall = $uninstall; appx = $appx; lnk = $lnk; cli = $cli } | ConvertTo-Json -Depth 4 -Compress
+[pscustomobject]@{ uninstall = $uninstall; appx = $appx; lnk = $lnk; start = $start; cli = $cli } | ConvertTo-Json -Depth 4 -Compress

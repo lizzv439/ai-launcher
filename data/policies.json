@@ -173,7 +173,7 @@
       "links": [["安装说明", "https://docs.anthropic.com/en/docs/claude-code/setup"], ["套餐价格", "https://claude.com/pricing"]]
     },
     "codex": {
-      "notes": ["使用 ChatGPT 套餐里的额度。"],
+      "notes": ["Codex 桌面版已经并进 ChatGPT 桌面端（应用商店里的包名还叫 OpenAI.Codex），在左栏的 ChatGPT 里启动。", "这里只检测命令行版 codex。", "使用 ChatGPT 套餐里的额度。"],
       "links": [["Codex", "https://openai.com/codex"], ["ChatGPT 套餐", "https://chatgpt.com/pricing"]]
     },
     "ollama": {

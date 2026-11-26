@@ -4,7 +4,7 @@
     {
       "id": "chatgpt", "name": "ChatGPT", "group": "chat", "vendor": "OpenAI",
       "site": "https://chatgpt.com", "download": "https://chatgpt.com/download", "web": "https://chatgpt.com",
-      "match": { "uninstall": "^ChatGPT$", "appx": "^OpenAI\\.ChatGPT", "lnk": "^ChatGPT$", "proc": ["ChatGPT"] }
+      "match": { "uninstall": "^ChatGPT$", "appx": "^OpenAI\\.(ChatGPT|Codex$)", "lnk": "^ChatGPT$", "proc": ["ChatGPT"] }
     },
     {
       "id": "claude", "name": "Claude", "group": "chat", "vendor": "Anthropic",
@@ -27,7 +27,7 @@
       "id": "copilot", "name": "Copilot", "group": "chat", "vendor": "Microsoft",
       "site": "https://copilot.microsoft.com", "download": "https://www.microsoft.com/microsoft-copilot/for-individuals/do-more-with-ai/download-copilot-app",
       "web": "https://copilot.microsoft.com",
-      "match": { "uninstall": "^(Microsoft )?Copilot$", "appx": "^Microsoft\\.Copilot$", "lnk": "^(Microsoft )?Copilot$",
+      "match": { "uninstall": "^(Microsoft )?Copilot$", "appx": "^Microsoft\\.Copilot$", "lnk": "^(Microsoft )?Copilot$", "startExclude": "^Microsoft\\.MicrosoftOfficeHub_",
         "paths": ["%ProgramFiles(x86)%\\Microsoft\\Copilot\\Application\\copilotapp.exe"], "proc": ["copilotapp", "Copilot"] }
     },
     {
@@ -77,7 +77,7 @@
     {
       "id": "codex", "name": "Codex", "group": "dev", "vendor": "OpenAI",
       "site": "https://openai.com/codex", "download": "https://openai.com/codex",
-      "match": { "appx": "^OpenAI\\.Codex$", "uninstall": "^Codex$", "lnk": "^Codex$", "cli": "codex", "proc": ["Codex"] }
+      "match": { "uninstall": "^Codex CLI$", "cli": "codex" }
     },
     {
       "id": "ollama", "name": "Ollama", "group": "dev", "vendor": "Ollama",

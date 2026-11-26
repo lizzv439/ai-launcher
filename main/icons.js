@@ -1,5 +1,5 @@
 // Icon for each entry as a data: URL, in this order:
-// the user's own picture, the MSIX logo, the exe's icon (via icons.ps1), the shortcut's icon,
+// the user's own picture, the exe's icon (via icons.ps1), the MSIX logo, the shortcut's icon,
 // then the site's favicon (cached on disk), else none (the page draws a letter tile).
 const { app, nativeImage, net } = require('electron');
 const { execFile } = require('child_process');
@@ -95,14 +95,14 @@ async function fromSite(id, site) {
 
 // entries: list from main.buildEntries; sets e.icon on each.
 async function fillIcons(entries, overrides) {
-  const exes = entries.filter((e) => !overrides[e.id] && e.loc?.exe && /\.exe$/i.test(e.loc.exe) && !e.loc.logo).map((e) => e.loc.exe);
+  const exes = entries.filter((e) => !overrides[e.id] && e.loc?.exe && /\.exe$/i.test(e.loc.exe)).map((e) => e.loc.exe);
   const fromExe = exes.length ? await exeIcons(exes) : {};
   await Promise.all(entries.map(async (e) => {
     try {
       const own = overrides[e.id];
       if (own && fs.existsSync(own)) { e.icon = pngFile(own); if (e.icon) return; }
-      if (e.loc?.logo) { e.icon = pngFile(e.loc.logo); if (e.icon) return; }
       if (e.loc?.exe && fromExe[e.loc.exe]) { e.icon = fromExe[e.loc.exe]; return; }
+      if (e.loc?.logo) { e.icon = pngFile(e.loc.logo); if (e.icon) return; }
       if (e.loc?.kind === 'lnk') {
         const img = await app.getFileIcon(e.loc.path, { size: 'large' });
         if (!img.isEmpty()) { e.icon = img.toDataURL(); return; }

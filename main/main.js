@@ -311,7 +311,13 @@ handle('remove-custom', (id) => {
 
 // ---------- App lifecycle ----------
 
-if (!app.requestSingleInstanceLock()) {
+// Screenshot runs use their own data folder and ignore the single-instance lock,
+// so they work while the installed launcher is open.
+if (process.env.LAUNCHER_SHOT) {
+  app.setPath('userData', path.join(app.getPath('temp'), 'ai-launcher-shot'));
+}
+
+if (!process.env.LAUNCHER_SHOT && !app.requestSingleInstanceLock()) {
   app.quit();
 } else {
   app.on('second-instance', () => showWindow());

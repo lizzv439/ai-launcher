@@ -21,29 +21,44 @@ function runInventory() {
       (err, stdout) => {
         try {
           const j = JSON.parse(stdout.trim());
-          resolve({ uninstall: j.uninstall || [], appx: j.appx || [], lnk: j.lnk || [], cli: j.cli || {} });
+          resolve({ uninstall: j.uninstall || [], appx: j.appx || [], lnk: j.lnk || [], start: j.start || [], cli: j.cli || {} });
         } catch {
-          resolve({ uninstall: [], appx: [], lnk: [], cli: {}, error: err ? String(err.message || err) : 'bad output' });
+          resolve({ uninstall: [], appx: [], lnk: [], start: [], cli: {}, error: err ? String(err.message || err) : 'bad output' });
         }
       }
     );
   });
 }
 
-// Reads the first <Application> of an MSIX manifest: its Id, executable and largest square logo.
-function readAppxManifest(loc) {
+// Reads an <Application> of an MSIX manifest (the one with Id = wantId, else the first):
+// its Id, executable and largest square logo.
+function readAppxManifest(loc, wantId) {
   try {
     const xml = fs.readFileSync(path.join(loc, 'AppxManifest.xml'), 'utf8');
-    const appTag = xml.match(/<Application\b[^>]*>/);
+    const tags = [...xml.matchAll(/<Application\b[^>]*>/g)];
+    const appTag = (wantId && tags.find((t) => t[0].includes(`Id="${wantId}"`))) || tags[0];
     if (!appTag) return null;
     const id = (appTag[0].match(/\bId="([^"]+)"/) || [])[1];
     const exe = (appTag[0].match(/\bExecutable="([^"]+)"/) || [])[1];
     const rest = xml.slice(appTag.index);
-    const logoRel = (rest.match(/Square150x150Logo="([^"]+)"/) || rest.match(/Square44x44Logo="([^"]+)"/) || [])[1];
-    return { id, exe: exe ? path.join(loc, exe) : null, logo: logoRel ? findScaledAsset(path.join(loc, logoRel)) : null };
+    // The 256px unplated taskbar icon is the cleanest; else the biggest tile logo.
+    const small = (rest.match(/Square44x44Logo="([^"]+)"/) || [])[1];
+    const tile = (rest.match(/Square150x150Logo="([^"]+)"/) || [])[1];
+    let logo = small ? targetsize256(path.join(loc, small)) : null;
+    if (!logo && tile) logo = findScaledAsset(path.join(loc, tile));
+    if (!logo && small) logo = findScaledAsset(path.join(loc, small));
+    return { id, exe: exe ? path.join(loc, exe) : null, logo };
   } catch {
     return null;
   }
+}
+
+function targetsize256(p) {
+  const base = p.replace(/\.png$/i, '');
+  for (const suffix of ['.targetsize-256_altform-unplated.png', '.targetsize-256.png']) {
+    if (fs.existsSync(base + suffix)) return base + suffix;
+  }
+  return null;
 }
 
 // Assets\Logo.png usually exists only as Logo.scale-200.png etc.; pick the biggest file.
@@ -104,6 +119,20 @@ function locate(app, inv) {
 
   const lnk = findLnk(app, inv);
   if (lnk) return lnk;
+
+  // Last resort for store apps whose package name gives no hint (ChatGPT ships as
+  // OpenAI.Codex): match the name shown in the Start menu.
+  const sn = re(m.lnk);
+  const skip = re(m.startExclude);
+  if (sn) {
+    const hit = inv.start.find((s) => sn.test(s.n.trim()) && !(skip && skip.test(s.id)));
+    if (hit) {
+      const [pfn, appId] = hit.id.split('!');
+      const pkg = inv.appx.find((p) => p.pfn === pfn);
+      const man = pkg ? readAppxManifest(pkg.loc, appId) || {} : {};
+      return { kind: 'appx', path: man.exe || pkg?.loc || hit.id, pfn, appId, exe: man.exe, logo: man.logo, source: '开始菜单（应用商店）' };
+    }
+  }
 
   if (m.cli && inv.cli[m.cli]) {
     return { kind: 'cli', path: inv.cli[m.cli], exe: inv.cli[m.cli], command: m.cli, source: '命令行 PATH' };
