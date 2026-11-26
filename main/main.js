@@ -1,4 +1,6 @@
-const { app, BrowserWindow, ipcMain, shell, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, dialog, safeStorage } = require('electron');
+const balance = require('./balance');
+const { claudeCodeUsage } = require('./usage-local');
 const path = require('path');
 const fs = require('fs');
 
@@ -166,6 +168,16 @@ handle('reset-path', (id) => {
   return buildEntries();
 });
 handle('pick-file', () => pickFile('选择要添加的程序'));
+handle('key-status', (provider) => store.hasKey(provider));
+handle('set-key', (provider, key) => {
+  if (!balance.providers[provider]) throw new Error('不支持的服务');
+  key = String(key || '').trim();
+  if (key && !safeStorage.isEncryptionAvailable()) throw new Error('这台电脑上不能加密保存 Key');
+  store.setKey(provider, key);
+  return true;
+});
+handle('balance', (provider) => balance.balance(provider, store.getKey(provider)));
+handle('claude-usage', () => claudeCodeUsage());
 handle('choose-icon', async (id) => {
   const e = need(id);
   const r = await dialog.showOpenDialog(win, {

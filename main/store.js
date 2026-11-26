@@ -12,7 +12,7 @@ const defaults = {
   seen: null,      // ids installed at the last scan (null = never scanned)
   newIds: [],      // ids to show the 新 badge for
   keys: {},        // provider -> base64 ciphertext
-  hotkey: 'Alt+Space',
+  hotkey: 'Control+Alt+Space',
 };
 
 let data = null;

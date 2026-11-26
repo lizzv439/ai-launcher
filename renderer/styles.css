@@ -169,7 +169,7 @@ button { font: inherit; }
   position: relative; display: flex; flex-direction: column; min-height: 0;
 }
 .detail .drag { height: 40px; -webkit-app-region: drag; flex: none; background: var(--canvas-dark); }
-.detail-scroll { flex: 1; overflow-y: auto; padding: var(--space-xxl) var(--space-xxl) 120px; min-height: 0; user-select: text; }
+.detail-scroll { flex: 1; overflow-y: auto; padding: var(--space-xxl); min-height: 0; user-select: text; }
 .hero { display: flex; align-items: center; gap: var(--space-lg); margin-bottom: var(--space-xl); }
 .hero .icon, .hero .letter { width: 72px; height: 72px; border-radius: var(--radius-lg); object-fit: contain; }
 .hero .letter { display: grid; place-items: center; background: var(--charcoal); color: #fff; font-size: 32px; font-weight: 300; }
@@ -190,6 +190,7 @@ h2 {
 .card.wide { grid-column: 1 / -1; }
 .card p { margin: 0 0 var(--space-xs); color: var(--body); }
 .card table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.card th, .card td:first-child { white-space: nowrap; }
 .card th { text-align: left; font-weight: 600; color: var(--ink); padding: 6px 8px 6px 0; }
 .card td { color: var(--body); padding: 6px 8px 6px 0; border-top: 1px solid var(--ash-light); vertical-align: top; }
 .card ul { margin: 0; padding-left: 20px; color: var(--body); }
@@ -206,13 +207,16 @@ a, .link { color: var(--link); text-decoration: none; cursor: pointer; }
   height: 40px; border-radius: var(--radius-sm); border: 1px solid var(--ash); background: var(--canvas);
   color: var(--ink); padding: 0 var(--space-md); font: inherit; font-size: 14px; flex: 1; min-width: 160px;
 }
-.error { color: var(--warning); font-size: 14px; }
+.error, .card .error { color: var(--warning); font-size: 14px; }
+.card .row { margin: var(--space-sm) 0; }
 .path { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; word-break: break-all; color: var(--body); }
 
 .action-bar {
-  position: absolute; right: var(--space-xl); bottom: var(--space-xl);
-  display: flex; gap: var(--space-sm); align-items: center;
+  flex: none; display: flex; gap: var(--space-sm); align-items: center; justify-content: flex-end;
+  padding: var(--space-md) var(--space-xl);
+  border-top: 1px solid var(--ash-light); background: var(--canvas);
 }
+.action-bar:empty { display: none; }
 .verified { margin-top: var(--space-xl); font-size: 14px; color: var(--mute); }
 
 .empty { height: 100%; display: grid; place-items: center; color: var(--mute); }
