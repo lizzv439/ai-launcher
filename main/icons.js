@@ -13,8 +13,10 @@ const cacheDir = () => path.join(app.getPath('userData'), 'icon-cache');
 const RETRY_MS = 24 * 3600 * 1000;
 const exeCache = new Map(); // path|mtime -> data URL
 
+// Reads through fs so files inside app.asar work; .ico only decodes from a real path.
 function pngFile(p) {
-  const img = nativeImage.createFromPath(p);
+  let img = /\.ico$/i.test(p) ? nativeImage.createFromPath(p) : nativeImage.createFromBuffer(fs.readFileSync(p));
+  if (img.isEmpty()) img = nativeImage.createFromPath(p);
   if (img.isEmpty()) return null;
   const { width } = img.getSize();
   return (width > 128 ? img.resize({ width: 128, quality: 'best' }) : img).toDataURL();
@@ -25,7 +27,7 @@ const keyOf = (p) => { try { return p + '|' + fs.statSync(p).mtimeMs; } catch { 
 async function exeIcons(paths) {
   const todo = [...new Set(paths)].filter((p) => { const k = keyOf(p); return k && !exeCache.has(k); });
   if (todo.length) {
-    const list = path.join(os.tmpdir(), `ai-launcher-icons-${process.pid}.json`);
+    const list = path.join(os.tmpdir(), `ai-launcher-icons-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}.json`);
     fs.writeFileSync(list, JSON.stringify(todo));
     const script = unpacked(path.join(__dirname, 'icons.ps1'));
     const out = await new Promise((resolve) => {

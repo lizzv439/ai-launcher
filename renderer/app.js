@@ -301,7 +301,7 @@ $('#add').addEventListener('click', () => {
       toast('已添加');
     };
     d.querySelector('#c-ok').onclick = submit;
-    d.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') submit(); });
+    d.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.tagName === 'INPUT') submit(); });
   });
 });
 
@@ -325,7 +325,7 @@ function renameDialog(e) {
       applyScan(r.value);
     };
     d.querySelector('#r-ok').onclick = submit;
-    d.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') submit(); });
+    d.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.tagName === 'INPUT') submit(); });
   });
 }
 

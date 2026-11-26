@@ -25,7 +25,8 @@ function watch(getTargets, onChange, everyMs = 5000) {
     if (key !== last) { last = key; onChange(running); }
   };
   tick();
-  return setInterval(tick, everyMs);
+  setInterval(tick, everyMs);
+  return { tick };
 }
 
 module.exports = { watch, processNames };

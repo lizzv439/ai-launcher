@@ -16,12 +16,19 @@ let quitting = false;
 let lastScan = 0;
 let entries = new Map(); // id -> entry (see buildEntries)
 let runningIds = new Set();
+let watcher = null;
 
 const asset = (f) => path.join(__dirname, '..', 'build', f);
+// Read through fs so the images also load from inside app.asar.
+const assetImage = (f) => nativeImage.createFromBuffer(fs.readFileSync(asset(f)));
+
+// Windows only reports the login item as enabled when the args match the ones it was set with.
+const LOGIN_ARGS = ['--hidden'];
+const loginEnabled = () => app.getLoginItemSettings({ args: LOGIN_ARGS }).openAtLogin;
 
 function createWindow() {
   win = new BrowserWindow({
-    icon: asset('icon.png'),
+    icon: assetImage('icon.png'),
     show: !process.argv.includes('--hidden'),
     width: 1120,
     height: 720,
@@ -98,7 +105,7 @@ function rebuildTrayMenu() {
   if (!tray) return;
   const installed = [...entries.values()].filter((e) => e.installed);
   const cfg = store.get();
-  const login = app.getLoginItemSettings().openAtLogin;
+  const login = loginEnabled();
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: '打开 AI 启动器', click: () => showWindow() },
     { type: 'separator' },
@@ -116,7 +123,9 @@ function rebuildTrayMenu() {
 }
 
 function createTray() {
-  tray = new Tray(nativeImage.createFromPath(asset('tray.png')));
+  const img = assetImage('tray.png');
+  if (process.env.LAUNCHER_LOG) fs.appendFileSync(process.env.LAUNCHER_LOG, `[tray] icon empty=${img.isEmpty()}\n`);
+  tray = new Tray(img);
   tray.setToolTip('AI 启动器');
   tray.on('click', () => showWindow());
   rebuildTrayMenu();
@@ -135,7 +144,7 @@ function registerHotkey(accel) {
 }
 
 function setAutostart(on) {
-  app.setLoginItemSettings({ openAtLogin: on, args: ['--hidden'] });
+  app.setLoginItemSettings({ openAtLogin: on, args: LOGIN_ARGS });
   rebuildTrayMenu();
 }
 
@@ -206,6 +215,8 @@ async function startOrFocus(id) {
     if (r === 'ok') return 'focused';
   }
   await launcher.launch(e.loc);
+  // Refresh the running state soon, so a second click focuses instead of launching again.
+  for (const ms of [1500, 4000]) setTimeout(() => watcher?.tick(), ms);
   return 'launched';
 }
 
@@ -261,8 +272,8 @@ handle('reset-path', (id) => {
 handle('pick-file', () => pickFile('选择要添加的程序'));
 handle('settings', () => ({
   hotkey: store.get().hotkey,
-  hotkeyOk: globalShortcut.isRegistered(store.get().hotkey),
-  autostart: app.getLoginItemSettings().openAtLogin,
+  hotkeyOk: store.get().hotkey ? globalShortcut.isRegistered(store.get().hotkey) : true,
+  autostart: loginEnabled(),
 }));
 handle('set-hotkey', (accel) => {
   accel = String(accel || '').trim();
@@ -342,7 +353,7 @@ if (!process.env.LAUNCHER_SHOT && !app.requestSingleInstanceLock()) {
     if (!registerHotkey(store.get().hotkey)) {
       win.webContents.once('did-finish-load', () => send('hotkey-failed', prettyHotkey(store.get().hotkey)));
     }
-    running.watch(
+    watcher = running.watch(
       () => [...entries.values()].map((e) => ({ id: e.id, procs: e.procs })),
       (ids) => { runningIds = new Set(ids); send('running', ids); rebuildTrayMenu(); }
     );
