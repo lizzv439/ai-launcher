@@ -369,6 +369,91 @@ function refreshStatusPill(e) {
 
 api.onFocusSearch(() => { const s = $('#search'); s.focus(); s.select(); });
 
+let scanning = false;
+async function rescan() {
+  if (scanning) return;
+  scanning = true;
+  const r = await run(api.scan());
+  scanning = false;
+  if (!r) return;
+  applyScan(r);
+  announceNew(r);
+}
+function announceNew(r) {
+  if (!r.newly.length) return;
+  const names = r.newly.map((id) => r.list.find((e) => e.id === id)?.name).filter(Boolean);
+  toast(`发现新安装的 AI：${names.join('、')}`, 5000);
+}
+api.onRescan(rescan);
+api.onHotkeyFailed((k) => toast(`快捷键 ${k} 被别的程序占用了，可以在「设置」里换一个`, 6000));
+
+// ---------- settings ----------
+
+const PRETTY = (k) => String(k || '').replace('Control', 'Ctrl');
+
+function accelFromEvent(ev) {
+  const mods = [];
+  if (ev.ctrlKey) mods.push('Control');
+  if (ev.altKey) mods.push('Alt');
+  if (ev.shiftKey) mods.push('Shift');
+  if (ev.metaKey) mods.push('Super');
+  const c = ev.code;
+  let key = null;
+  if (/^Key[A-Z]$/.test(c)) key = c.slice(3);
+  else if (/^Digit\d$/.test(c)) key = c.slice(5);
+  else if (/^F\d{1,2}$/.test(c)) key = c;
+  else if (c === 'Space') key = 'Space';
+  else if (/^Arrow/.test(c)) key = c.slice(5);
+  if (!key) return null;
+  if (!mods.length && !/^F\d/.test(key)) return null;
+  return [...mods, key].join('+');
+}
+
+async function openSettings() {
+  const s = await run(api.settings());
+  if (!s) return;
+  let pending = s.hotkey;
+  openDialog(`
+    <h2>设置</h2>
+    <label for="hk">呼出快捷键</label>
+    <div class="row tight">
+      <input id="hk" class="field" readonly value="${esc(PRETTY(s.hotkey) || '未设置')}" aria-describedby="hk-help">
+      <button class="btn sm ghost" id="hk-clear">清除</button>
+    </div>
+    <p id="hk-help" class="small mute">点一下输入框，再按下新的组合键。${s.hotkeyOk ? '' : '当前快捷键没有注册成功，可能被别的程序占用了。'}</p>
+    <p id="hk-err" class="error" hidden></p>
+    <label class="check"><input type="checkbox" id="auto" ${s.autostart ? 'checked' : ''}> 开机时在托盘里启动</label>
+    <div class="actions">
+      <button class="btn sm ghost" id="s-cancel">取消</button>
+      <button class="btn sm" id="s-ok">保存</button>
+    </div>`, (d) => {
+    const hk = d.querySelector('#hk');
+    hk.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' || ev.key === 'Tab') return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      const a = accelFromEvent(ev);
+      if (a) { pending = a; hk.value = PRETTY(a); }
+    });
+    d.querySelector('#hk-clear').onclick = () => { pending = ''; hk.value = '未设置'; };
+    d.querySelector('#s-cancel').onclick = closeDialog;
+    d.querySelector('#s-ok').onclick = async () => {
+      const err = d.querySelector('#hk-err');
+      if (pending !== s.hotkey) {
+        const r = await api.setHotkey(pending);
+        if (!r.ok) { err.textContent = r.error; err.hidden = false; return; }
+      }
+      const auto = d.querySelector('#auto').checked;
+      if (auto !== s.autostart) await api.setAutostart(auto);
+      $('#search').placeholder = pending ? `搜索 AI（${PRETTY(pending)} 呼出）` : '搜索 AI';
+      closeDialog();
+      toast('设置已保存');
+    };
+  });
+}
+$('#settings').addEventListener('click', openSettings);
+api.onOpenSettings(openSettings);
+
 // ---------- start ----------
 
 (async function init() {
@@ -378,8 +463,7 @@ api.onFocusSearch(() => { const s = $('#search'); s.focus(); s.select(); });
   if (!r) return;
   applyScan(r);
   if (r.error) toast('检测时出了点问题：' + r.error, 5000);
-  if (r.newly.length) {
-    const names = r.newly.map((id) => r.list.find((e) => e.id === id)?.name).filter(Boolean);
-    toast(`发现新安装的 AI：${names.join('、')}`, 5000);
-  }
+  announceNew(r);
+  const s = await api.settings();
+  if (s.ok) $('#search').placeholder = s.value.hotkey ? `搜索 AI（${PRETTY(s.value.hotkey)} 呼出）` : '搜索 AI';
 })();

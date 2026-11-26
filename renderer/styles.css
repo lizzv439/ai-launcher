@@ -246,6 +246,8 @@ a, .link { color: var(--link); text-decoration: none; cursor: pointer; }
 .dialog .row.tight { margin-top: 0; flex-wrap: nowrap; }
 .dialog label { display: block; font-size: 14px; font-weight: 600; margin: var(--space-md) 0 var(--space-xxs); }
 .dialog .field { width: 100%; }
+.dialog label.check { display: flex; gap: var(--space-xs); align-items: center; font-weight: 500; margin-top: var(--space-lg); }
+.dialog label.check input { width: 18px; height: 18px; accent-color: var(--primary); }
 
 .toast {
   position: fixed; left: 50%; bottom: var(--space-xl); transform: translateX(-50%); z-index: 60;

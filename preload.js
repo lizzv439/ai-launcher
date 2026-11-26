@@ -26,4 +26,10 @@ contextBridge.exposeInMainWorld('launcher', {
   claudeUsage: call('claude-usage'),
   onRunning: (cb) => ipcRenderer.on('running', (_e, ids) => cb(ids)),
   onFocusSearch: (cb) => ipcRenderer.on('focus-search', () => cb()),
+  onRescan: (cb) => ipcRenderer.on('rescan', () => cb()),
+  onOpenSettings: (cb) => ipcRenderer.on('open-settings', () => cb()),
+  onHotkeyFailed: (cb) => ipcRenderer.on('hotkey-failed', (_e, k) => cb(k)),
+  settings: call('settings'),
+  setHotkey: call('set-hotkey'),
+  setAutostart: call('set-autostart'),
 });

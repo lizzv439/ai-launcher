@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, shell, dialog, safeStorage } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, dialog, safeStorage, Tray, Menu, globalShortcut, nativeImage } = require('electron');
 const balance = require('./balance');
 const { claudeCodeUsage } = require('./usage-local');
 const path = require('path');
@@ -11,11 +11,18 @@ const launcher = require('./launch');
 const running = require('./running');
 
 let win = null;
+let tray = null;
+let quitting = false;
+let lastScan = 0;
 let entries = new Map(); // id -> entry (see buildEntries)
 let runningIds = new Set();
 
+const asset = (f) => path.join(__dirname, '..', 'build', f);
+
 function createWindow() {
   win = new BrowserWindow({
+    icon: asset('icon.png'),
+    show: !process.argv.includes('--hidden'),
     width: 1120,
     height: 720,
     minWidth: 880,
@@ -48,6 +55,74 @@ function createWindow() {
     if (/^https?:\/\//.test(url)) shell.openExternal(url);
     return { action: 'deny' };
   });
+  // Closing hides to the tray; quitting happens from the tray menu.
+  win.on('close', (ev) => {
+    if (quitting || process.env.LAUNCHER_SHOT) return;
+    ev.preventDefault();
+    win.hide();
+  });
+}
+
+function showWindow({ focusSearch = false } = {}) {
+  if (!win) return;
+  if (win.isMinimized()) win.restore();
+  win.show();
+  win.focus();
+  if (focusSearch) send('focus-search');
+  // Pick up apps installed while the launcher sat in the tray.
+  if (Date.now() - lastScan > 10 * 60 * 1000) send('rescan');
+}
+
+function toggleWindow() {
+  if (win?.isVisible() && win.isFocused()) win.hide();
+  else showWindow({ focusSearch: true });
+}
+
+// ---------- Tray, hotkey, autostart ----------
+
+function rebuildTrayMenu() {
+  if (!tray) return;
+  const installed = [...entries.values()].filter((e) => e.installed);
+  const cfg = store.get();
+  const login = app.getLoginItemSettings().openAtLogin;
+  tray.setContextMenu(Menu.buildFromTemplate([
+    { label: '打开 AI 启动器', click: () => showWindow() },
+    { type: 'separator' },
+    ...installed.slice(0, 20).map((e) => ({
+      label: e.name + (runningIds.has(e.id) ? '（运行中）' : ''),
+      click: () => startOrFocus(e.id).catch((err) => dialog.showErrorBox('启动失败', String(err.message || err))),
+    })),
+    { type: 'separator' },
+    { label: '重新检测', click: () => { showWindow(); send('rescan'); } },
+    { label: `快捷键：${prettyHotkey(cfg.hotkey)}…`, click: () => { showWindow(); send('open-settings'); } },
+    { label: '开机时启动', type: 'checkbox', checked: login, click: (item) => setAutostart(item.checked) },
+    { type: 'separator' },
+    { label: '退出', click: () => { quitting = true; app.quit(); } },
+  ]));
+}
+
+function createTray() {
+  tray = new Tray(nativeImage.createFromPath(asset('tray.png')));
+  tray.setToolTip('AI 启动器');
+  tray.on('click', () => showWindow());
+  rebuildTrayMenu();
+}
+
+const prettyHotkey = (k) => String(k || '').replace('Control', 'Ctrl').replace('CommandOrControl', 'Ctrl');
+
+function registerHotkey(accel) {
+  globalShortcut.unregisterAll();
+  if (!accel) return true;
+  try {
+    return globalShortcut.register(accel, toggleWindow);
+  } catch {
+    return false;
+  }
+}
+
+function setAutostart(on) {
+  app.setLoginItemSettings({ openAtLogin: on, args: ['--hidden'] });
+  rebuildTrayMenu();
 }
 
 const send = (channel, payload) => win && !win.isDestroyed() && win.webContents.send(channel, payload);
@@ -91,6 +166,8 @@ async function buildEntries() {
   for (const e of list) e.isNew = newIds.includes(e.id);
 
   entries = new Map(list.map((e) => [e.id, e]));
+  lastScan = Date.now();
+  rebuildTrayMenu();
   return { list: list.map(publicEntry), newly, error: inv.error || null };
 }
 
@@ -168,6 +245,24 @@ handle('reset-path', (id) => {
   return buildEntries();
 });
 handle('pick-file', () => pickFile('选择要添加的程序'));
+handle('settings', () => ({
+  hotkey: store.get().hotkey,
+  hotkeyOk: globalShortcut.isRegistered(store.get().hotkey),
+  autostart: app.getLoginItemSettings().openAtLogin,
+}));
+handle('set-hotkey', (accel) => {
+  accel = String(accel || '').trim();
+  const prev = store.get().hotkey;
+  if (accel && !registerHotkey(accel)) {
+    registerHotkey(prev);
+    throw new Error(`${prettyHotkey(accel)} 已被别的程序占用，换一个试试`);
+  }
+  if (!accel) registerHotkey('');
+  store.update((d) => { d.hotkey = accel; });
+  rebuildTrayMenu();
+  return true;
+});
+handle('set-autostart', (on) => { setAutostart(Boolean(on)); return true; });
 handle('key-status', (provider) => store.hasKey(provider));
 handle('set-key', (provider, key) => {
   if (!balance.providers[provider]) throw new Error('不支持的服务');
@@ -219,18 +314,20 @@ handle('remove-custom', (id) => {
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
-  app.on('second-instance', () => {
-    if (!win) return;
-    if (win.isMinimized()) win.restore();
-    win.show();
-    win.focus();
-  });
+  app.on('second-instance', () => showWindow());
   app.whenReady().then(() => {
+    app.setAppUserModelId('top.lizzv.ailauncher');
     createWindow();
+    createTray();
+    if (!registerHotkey(store.get().hotkey)) {
+      win.webContents.once('did-finish-load', () => send('hotkey-failed', prettyHotkey(store.get().hotkey)));
+    }
     running.watch(
       () => [...entries.values()].map((e) => ({ id: e.id, procs: e.procs })),
-      (ids) => { runningIds = new Set(ids); send('running', ids); }
+      (ids) => { runningIds = new Set(ids); send('running', ids); rebuildTrayMenu(); }
     );
   });
-  app.on('window-all-closed', () => app.quit());
+  app.on('before-quit', () => { quitting = true; });
+  app.on('will-quit', () => globalShortcut.unregisterAll());
+  app.on('window-all-closed', () => {});
 }
