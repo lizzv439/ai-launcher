@@ -14,10 +14,15 @@
 
   function table(t) {
     if (!t) return '';
-    return `<table>
+    return `<div class="table-wrap"><table>
       <thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
       <tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
-    </table>`;
+    </table></div>`;
+  }
+
+  function cutoffLine(policies) {
+    const when = policies?.cutoff || policies?.verifiedAt;
+    return when ? `<p class="cutoff">信息统计截至 ${esc(when)}，价格和政策经常变，以官网为准。</p>` : '';
   }
 
   function renderPolicy(e, policies) {
@@ -26,7 +31,7 @@
 
     if (e.noDesktop && !e.installed) cards.push(`<div class="card wide"><p>${esc(e.noDesktop)}</p></div>`);
     if (!p) {
-      return `<div class="cards">${cards.join('')}<div class="card wide"><p>暂时没有这款的套餐资料。</p>
+      return `${cutoffLine(policies)}<div class="cards">${cards.join('')}<div class="card wide"><p>暂时没有这款的套餐资料。</p>
         <p><span class="link" data-url="${esc(e.site)}">打开官网</span></p></div></div>`;
     }
 
@@ -53,14 +58,13 @@
     if (p.localUsage) {
       cards.push(`<div class="card wide"><h2>本机用量</h2><div id="local-usage"><p class="mute small">正在统计…</p></div></div>`);
     }
-    if (p.notes?.length) cards.push(`<div class="card ${cards.length % 2 ? '' : 'wide'}"><h2>其他说明</h2><ul>${p.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>`);
+    if (p.notes?.length) cards.push(`<div class="card"><h2>其他说明</h2><ul>${p.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>`);
     if (p.links?.length) {
       cards.push(`<div class="card"><h2>链接</h2><ul>${p.links.map(([l, u]) => `<li><span class="link" data-url="${esc(u)}">${esc(l)}</span></li>`).join('')}</ul></div>`);
     }
 
-    return `<div class="cards">${cards.join('')}</div>
-      <p class="verified">数据核实于 ${esc(policies.verifiedAt)}，价格经常变，以官网为准。${
-        p.sources?.length ? ` 来源：${p.sources.map((s, i) => `<span class="link" data-url="${esc(s)}">[${i + 1}]</span>`).join(' ')}` : ''}</p>`;
+    return `${cutoffLine(policies)}<div class="cards">${cards.join('')}</div>
+      ${p.sources?.length ? `<p class="verified">来源：${p.sources.map((s, i) => `<span class="link" data-url="${esc(s)}">[${i + 1}]</span>`).join(' ')}</p>` : ''}`;
   }
 
   // ---------- peak ----------
@@ -95,7 +99,7 @@
     el.innerHTML = `
       <p><span class="pill ${s.peak ? '' : 'off'}">现在是${esc(s.peak ? peak.peakLabel : peak.offLabel)}</span></p>
       <p>${s.peak ? '距离空闲时段' : '距离下个高峰'}还有 <strong>${fmtDuration(s.minutesLeft)}</strong></p>
-      <p class="small">高峰：北京时间工作日 ${esc(windows)}；其余时段和周末全天都是空闲时段。</p>
+      <p class="small">高峰：北京时间周一至周五 ${esc(windows)}；其余时段和周末全天是${esc(peak.offShort || '空闲时段')}。</p>
       ${peak.holidayNote ? `<p class="small mute">${esc(peak.holidayNote)}</p>` : ''}`;
   }
 

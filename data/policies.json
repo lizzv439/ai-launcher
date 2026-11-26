@@ -4,185 +4,658 @@
   "apps": {
     "chatgpt": {
       "plans": {
-        "head": ["档位", "价格", "说明"],
+        "head": [
+          "档位",
+          "价格",
+          "说明"
+        ],
         "rows": [
-          ["Free", "$0", "有用量限制，美国地区带广告"],
-          ["Go", "$8 / 月", "2026 年 1 月全球上线，可能带广告"],
-          ["Plus", "$20 / 月", ""],
-          ["Pro", "$100 / 月起", "有多个 Pro 档位，各家报道不一致，以官网为准"]
+          [
+            "Free",
+            "$0",
+            "有用量限制，美国地区带广告"
+          ],
+          [
+            "Go",
+            "$8 / 月",
+            "可能带广告"
+          ],
+          [
+            "Plus",
+            "$20 / 月",
+            ""
+          ],
+          [
+            "Pro 100",
+            "$100 / 月",
+            "不含 Ultrafast"
+          ],
+          [
+            "Pro 200",
+            "$200 / 月",
+            "用量比 Pro 100 多，Ultrafast 只在 Codex 里可用"
+          ],
+          [
+            "Pro 500",
+            "$500 / 月",
+            "用量最多，含 Ultrafast"
+          ]
         ]
       },
-      "links": [["套餐价格", "https://chatgpt.com/pricing"], ["API 价格", "https://openai.com/api/pricing/"], ["API 用量", "https://platform.openai.com/usage"]],
+      "links": [
+        [
+          "套餐价格",
+          "https://chatgpt.com/pricing"
+        ],
+        [
+          "API 价格",
+          "https://openai.com/api/pricing/"
+        ],
+        [
+          "API 用量",
+          "https://platform.openai.com/usage"
+        ]
+      ],
       "balance": "openai",
-      "notes": ["Codex 的额度随 ChatGPT 套餐提供。"],
-      "sources": ["https://chatgpt.com/pricing", "https://www.cometapi.com/chatgpt-pricing-2026-free-vs-go-vs-plus-vs-pro/"]
+      "notes": [
+        "Pro 只能按月付，没有年付。",
+        "Codex 的额度随 ChatGPT 套餐提供。"
+      ],
+      "sources": [
+        "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+        "https://chatgpt.com/pricing"
+      ]
     },
     "claude": {
       "plans": {
-        "head": ["档位", "价格", "额度"],
+        "head": [
+          "档位",
+          "价格",
+          "额度"
+        ],
         "rows": [
-          ["Free", "$0", "有用量限制"],
-          ["Pro", "$20 / 月（年付 $17 / 月）", ""],
-          ["Max", "$100 / 月", "每 5 小时和每周都是 Pro 的 5 倍"],
-          ["Ultra", "$200 / 月", "每周是 Pro 的 10 倍，已验证账号没有 5 小时限制"]
+          [
+            "Free",
+            "$0",
+            "有用量限制"
+          ],
+          [
+            "Pro",
+            "$20 / 月（年付合 $17 / 月）",
+            "基准额度"
+          ],
+          [
+            "Max",
+            "$100 / 月",
+            "每 5 小时和每周都是 Pro 的 5 倍，另送每月 $100 API 额度"
+          ],
+          [
+            "Ultra",
+            "$200 / 月",
+            "每周是 Pro 的 10 倍，已验证账号没有 5 小时限制，另送每月 $200 API 额度"
+          ]
         ]
       },
       "peakText": "Anthropic 没有公布对话和桌面端的高峰时段。2026 年 5 月已取消 Pro、Max 账号在 Claude Code 上的高峰期额度缩减。",
-      "links": [["套餐价格", "https://claude.com/pricing"], ["API 价格", "https://claude.com/pricing#api"], ["API 用量", "https://console.anthropic.com/settings/usage"]],
+      "links": [
+        [
+          "套餐价格",
+          "https://claude.com/pricing"
+        ],
+        [
+          "API 价格",
+          "https://claude.com/pricing#api"
+        ],
+        [
+          "API 用量",
+          "https://console.anthropic.com/settings/usage"
+        ]
+      ],
       "balance": "anthropic",
-      "sources": ["https://claude.com/pricing"]
+      "sources": [
+        "https://claude.com/pricing"
+      ]
     },
     "gemini": {
       "plans": {
-        "head": ["档位", "价格", "说明"],
+        "head": [
+          "档位",
+          "价格",
+          "说明"
+        ],
         "rows": [
-          ["免费", "$0", "Windows 客户端和基础功能免费"],
-          ["Google AI Plus", "$7.99 / 月", "新用户前两个月半价"],
-          ["Google AI Pro", "$19.99 / 月", "新用户首年半价"],
-          ["Google AI Ultra", "$99.99 / 月起", "顶档为 $200 / 月"]
+          [
+            "免费",
+            "$0",
+            "Windows 客户端和基础功能免费"
+          ],
+          [
+            "Google AI Plus",
+            "$7.99 / 月",
+            "新用户前两个月半价"
+          ],
+          [
+            "Google AI Pro",
+            "$19.99 / 月",
+            "新用户首年半价"
+          ],
+          [
+            "Google AI Ultra",
+            "$99.99 / 月起",
+            "顶档为 $200 / 月"
+          ]
         ]
       },
-      "notes": ["Windows 客户端 2026 年 9 月上线，支持 Windows 10 及以上（x64 / ARM64），Alt + Space 呼出。", "所以本启动器默认用 Ctrl + Alt + Space，避开 Gemini 和 PowerToys 的 Alt + Space。"],
-      "links": [["套餐价格", "https://gemini.google/subscriptions/"], ["API 价格", "https://ai.google.dev/gemini-api/docs/pricing"], ["API 用量", "https://aistudio.google.com/usage"]],
-      "sources": ["https://blog.google/products-and-platforms/products/google-one/google-ai-subscriptions", "https://support.google.com/gemini/answer/18263854"]
+      "notes": [
+        "Windows 客户端 2026 年 9 月上线，支持 Windows 10 及以上（x64 / ARM64），Alt + Space 呼出。",
+        "所以本启动器默认用 Ctrl + Alt + Space，避开 Gemini 和 PowerToys 的 Alt + Space。"
+      ],
+      "links": [
+        [
+          "套餐价格",
+          "https://gemini.google/subscriptions/"
+        ],
+        [
+          "API 价格",
+          "https://ai.google.dev/gemini-api/docs/pricing"
+        ],
+        [
+          "API 用量",
+          "https://aistudio.google.com/usage"
+        ]
+      ],
+      "sources": [
+        "https://blog.google/products-and-platforms/products/google-one/google-ai-subscriptions",
+        "https://support.google.com/gemini/answer/18263854"
+      ]
     },
     "grok": {
       "plans": {
-        "head": ["档位", "价格", "说明"],
+        "head": [
+          "档位",
+          "价格",
+          "说明"
+        ],
         "rows": [
-          ["免费", "$0", "有用量限制"],
-          ["SuperGrok", "$30 / 月（年付 $300）", "有报道称已更名，以官网为准"],
-          ["SuperGrok Heavy", "$300 / 月", ""]
+          [
+            "Free",
+            "$0",
+            ""
+          ],
+          [
+            "Plus",
+            "$8 / 月",
+            ""
+          ],
+          [
+            "Premium",
+            "$30 / 月",
+            "相当于原来的 SuperGrok，另含 X Premium+"
+          ],
+          [
+            "Super",
+            "$100 / 月",
+            "原 SuperGrok Plus"
+          ],
+          [
+            "Ultra",
+            "$200 / 月",
+            ""
+          ]
         ]
       },
-      "notes": ["xAI 目前没有正式的 Windows 客户端，网上叫 Grok.exe 的安装包多半不是官方的。"],
-      "links": [["官网", "https://grok.com"], ["API 价格", "https://docs.x.ai/docs/models"], ["API 控制台", "https://console.x.ai"]],
-      "sources": ["https://www.codegenes.net/blog/grok-download-windows/"]
+      "notes": [
+        "2026 年 10 月 12 日起，新用户只能买 X 订阅（上面五档）；老的 SuperGrok 订阅按原价继续。",
+        "价格为美国税前价，来自第三方整理，没在 xAI 官网核对到，以官网为准。"
+      ],
+      "links": [
+        [
+          "官网",
+          "https://grok.com"
+        ],
+        [
+          "API 价格",
+          "https://docs.x.ai/docs/models"
+        ],
+        [
+          "API 控制台",
+          "https://console.x.ai"
+        ]
+      ],
+      "sources": [
+        "https://superapp.dev/blog/supergrok",
+        "https://lumichats.com/blog/what-is-supergrok-grok-plans-explained-2026"
+      ]
     },
     "copilot": {
       "plans": {
-        "head": ["档位", "价格", "说明"],
+        "head": [
+          "档位",
+          "价格",
+          "说明"
+        ],
         "rows": [
-          ["Copilot 免费版", "$0", "有用量限制"],
-          ["Microsoft 365 Premium", "$19.99 / 月", "1–6 人共享，含 Office 桌面版里的 Copilot 和 2 TB 云盘，取代了 Copilot Pro"]
+          [
+            "Copilot 免费版",
+            "$0",
+            "有用量限制"
+          ],
+          [
+            "Microsoft 365 Premium",
+            "$19.99 / 月",
+            "1–6 人共享，含 Office 桌面版里的 Copilot 和 2 TB 云盘，取代了 Copilot Pro"
+          ]
         ]
       },
-      "links": [["个人版价格", "https://www.microsoft.com/microsoft-365/copilot/pricing/individuals"]],
-      "sources": ["https://support.microsoft.com/Microsoft-365-Copilot/what-s-the-difference-between-microsoft-copilot-free-and-copilot-in-microsoft-365"]
+      "links": [
+        [
+          "个人版价格",
+          "https://www.microsoft.com/microsoft-365/copilot/pricing/individuals"
+        ]
+      ],
+      "sources": [
+        "https://support.microsoft.com/Microsoft-365-Copilot/what-s-the-difference-between-microsoft-copilot-free-and-copilot-in-microsoft-365"
+      ]
     },
     "doubao": {
       "plans": {
-        "head": ["档位", "价格", "说明"],
+        "head": [
+          "档位",
+          "价格",
+          "说明"
+        ],
         "rows": [
-          ["免费", "¥0", "基础聊天和问答一直免费"],
-          ["标准版", "¥68 / 月", "连续包月"],
-          ["加强版", "¥200 / 月", ""],
-          ["专业版", "¥500 / 月", "付费功能主要是 PPT、数据分析、影视制作等复杂任务"]
+          [
+            "免费",
+            "¥0",
+            "基础聊天和问答一直免费"
+          ],
+          [
+            "标准版",
+            "¥68 / 月",
+            "连续包月"
+          ],
+          [
+            "加强版",
+            "¥200 / 月",
+            ""
+          ],
+          [
+            "专业版",
+            "¥500 / 月",
+            "付费功能主要是 PPT、数据分析、影视制作等复杂任务"
+          ]
         ]
       },
-      "links": [["官网", "https://www.doubao.com"], ["火山方舟（API）", "https://console.volcengine.com/ark"]],
-      "sources": ["https://www.huxiu.com/article/4882213.html"]
+      "links": [
+        [
+          "官网",
+          "https://www.doubao.com"
+        ],
+        [
+          "火山方舟（API）",
+          "https://console.volcengine.com/ark"
+        ]
+      ],
+      "sources": [
+        "https://www.huxiu.com/article/4882213.html"
+      ]
     },
     "deepseek": {
       "plans": {
-        "head": ["档位", "价格", "说明"],
-        "rows": [["网页版 / 客户端", "免费", "DeepSeek Harness 桌面端可以用 DeepSeek 账号或 API Key 登录"]]
+        "head": [
+          "档位",
+          "价格",
+          "说明"
+        ],
+        "rows": [
+          [
+            "网页版 / 客户端",
+            "免费",
+            "DeepSeek Harness 桌面端可以用 DeepSeek 账号或 API Key 登录"
+          ]
+        ]
       },
       "api": {
         "unit": "元 / 百万 tokens，高峰价 → 空闲价",
-        "head": ["模型", "输入（缓存命中）", "输入（未命中）", "输出"],
+        "head": [
+          "模型",
+          "输入（缓存命中）",
+          "输入（未命中）",
+          "输出"
+        ],
         "rows": [
-          ["deepseek-flash", "0.04 → 0.02", "2 → 1", "8 → 4"],
-          ["deepseek-v4-pro", "0.30 → 0.15", "9 → 4.5", "27 → 13.5"]
+          [
+            "deepseek-flash",
+            "0.04 → 0.02",
+            "2 → 1",
+            "8 → 4"
+          ],
+          [
+            "deepseek-v4-pro",
+            "0.30 → 0.15",
+            "9 → 4.5",
+            "27 → 13.5"
+          ]
         ],
         "note": "deepseek-flash 支持图片理解，上下文 1M。2026 年 11 月 18 日起，模型自动发起的联网搜索和网页抓取不再按次收费。扣费时先扣赠送余额。"
       },
       "peak": {
         "utcOffset": 480,
-        "weekdays": [1, 2, 3, 4, 5],
-        "windows": [["09:00", "12:00"], ["14:00", "18:00"]],
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "windows": [
+          [
+            "09:00",
+            "12:00"
+          ],
+          [
+            "14:00",
+            "18:00"
+          ]
+        ],
         "peakLabel": "高峰时段",
         "offLabel": "空闲时段（半价）",
-        "holidayNote": "法定节假日全天为空闲时段；本工具不认节假日和调休，那几天请以官网为准。"
+        "holidayNote": "法定节假日全天为空闲时段；本工具不认节假日和调休，那几天请以官网为准。",
+        "offShort": "空闲时段，价格减半"
       },
-      "notes": ["DeepSeek Harness 是官方桌面端，2026 年 9 月发布，目前仍是开发者预览版。"],
-      "links": [["API 价格", "https://api-docs.deepseek.com/zh-cn/quick_start/pricing"], ["用量明细", "https://platform.deepseek.com/usage"], ["充值", "https://platform.deepseek.com/top_up"]],
+      "notes": [
+        "DeepSeek Harness 是官方桌面端，2026 年 9 月发布，目前仍是开发者预览版。"
+      ],
+      "links": [
+        [
+          "API 价格",
+          "https://api-docs.deepseek.com/zh-cn/quick_start/pricing"
+        ],
+        [
+          "用量明细",
+          "https://platform.deepseek.com/usage"
+        ],
+        [
+          "充值",
+          "https://platform.deepseek.com/top_up"
+        ]
+      ],
       "balance": "deepseek",
-      "sources": ["https://api-docs.deepseek.com/zh-cn/quick_start/pricing", "https://api-docs.deepseek.com/zh-cn/api/get-user-balance"]
+      "sources": [
+        "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+        "https://api-docs.deepseek.com/zh-cn/api/get-user-balance"
+      ]
     },
     "qianwen": {
       "plans": {
-        "head": ["档位", "连续包月", "额度"],
+        "head": [
+          "档位",
+          "连续包月",
+          "额度"
+        ],
         "rows": [
-          ["免费", "¥0", ""],
-          ["高级会员", "¥19 / 月", "免费版的 2 倍"],
-          ["精英会员", "¥49 / 月", "免费版的 5 倍"],
-          ["旗舰会员", "¥128 / 月", "免费版的 20 倍"]
+          [
+            "免费",
+            "¥0",
+            ""
+          ],
+          [
+            "高级会员",
+            "¥19 / 月",
+            "免费版的 2 倍"
+          ],
+          [
+            "精英会员",
+            "¥49 / 月",
+            "免费版的 5 倍"
+          ],
+          [
+            "旗舰会员",
+            "¥128 / 月",
+            "免费版的 20 倍"
+          ]
         ]
       },
-      "notes": ["年付在 ¥200 到 ¥1499 之间。AI 视频额度单独购买。", "「千问办公」是另一款产品，不在这里。"],
-      "links": [["官网", "https://www.qianwen.com"], ["阿里云百炼（API）", "https://bailian.console.aliyun.com"]],
-      "sources": ["https://www.huxiu.com/article/4882213.html"]
+      "notes": [
+        "年付在 ¥200 到 ¥1499 之间。AI 视频额度单独购买。",
+        "「千问办公」是另一款产品，不在这里。"
+      ],
+      "links": [
+        [
+          "官网",
+          "https://www.qianwen.com"
+        ],
+        [
+          "阿里云百炼（API）",
+          "https://bailian.console.aliyun.com"
+        ]
+      ],
+      "sources": [
+        "https://www.huxiu.com/article/4882213.html"
+      ]
     },
     "kimi": {
       "plans": {
-        "head": ["档位", "连续包月", "连续包年"],
+        "head": [
+          "档位",
+          "连续包月",
+          "连续包年"
+        ],
         "rows": [
-          ["Go", "¥49", "¥468"],
-          ["Plus", "¥99", "¥948"],
-          ["Pro", "¥199", "¥1,908"],
-          ["Max", "¥699", "¥6,708"]
+          [
+            "Go",
+            "¥49",
+            "¥468"
+          ],
+          [
+            "Plus",
+            "¥99",
+            "¥948"
+          ],
+          [
+            "Pro",
+            "¥199",
+            "¥1,908"
+          ],
+          [
+            "Max",
+            "¥699",
+            "¥6,708"
+          ]
         ]
       },
       "api": {
         "unit": "元 / 百万 tokens",
-        "head": ["模型", "输入（缓存命中）", "输入", "输出"],
-        "rows": [["K3.1 Pro", "1.30", "13.00", "68.00"]],
+        "head": [
+          "模型",
+          "输入（缓存命中）",
+          "输入",
+          "输出"
+        ],
+        "rows": [
+          [
+            "K3.1 Pro",
+            "1.30",
+            "13.00",
+            "68.00"
+          ]
+        ],
         "note": "国内站（platform.kimi.com）和国际站（platform.kimi.ai）的 Key 互不通用。"
       },
-      "notes": ["桌面端现在叫 Kimi Work。", "Kimi Code 额度从订阅日起每 7 天刷新，用不完不累积，另有每 5 小时的频率窗口。"],
-      "links": [["会员价格", "https://www.kimi.com/zh-hans/help/membership/membership-pricing"], ["开放平台", "https://platform.kimi.com"]],
+      "notes": [
+        "桌面端现在叫 Kimi Work。",
+        "Kimi Code 额度从订阅日起每 7 天刷新，用不完不累积，另有每 5 小时的频率窗口。"
+      ],
+      "links": [
+        [
+          "会员价格",
+          "https://www.kimi.com/zh-hans/help/membership/membership-pricing"
+        ],
+        [
+          "开放平台",
+          "https://platform.kimi.com"
+        ]
+      ],
       "balance": "moonshot",
-      "sources": ["https://www.kimi.com/zh-hans/help/membership/membership-pricing", "https://platform.kimi.com/docs/api/balance"]
+      "sources": [
+        "https://www.kimi.com/zh-hans/help/membership/membership-pricing",
+        "https://platform.kimi.com/docs/api/balance"
+      ]
     },
     "wenxin": {
-      "notes": ["基础对话免费。没有查到可靠的付费方案和桌面端信息，请以官网为准。"],
-      "links": [["官网", "https://yiyan.baidu.com"], ["百度千帆（API）", "https://console.bce.baidu.com/qianfan/"]]
+      "notes": [
+        "基础对话免费。没有查到 2026 年的会员价格，请以官网为准。"
+      ],
+      "links": [
+        [
+          "官网",
+          "https://yiyan.baidu.com"
+        ],
+        [
+          "百度千帆（API）",
+          "https://console.bce.baidu.com/qianfan/"
+        ]
+      ]
     },
     "yuanbao": {
-      "notes": ["基础对话免费。没有查到付费方案信息，请以官网为准。"],
-      "links": [["官网", "https://yuanbao.tencent.com"], ["腾讯混元（API）", "https://console.cloud.tencent.com/hunyuan"]]
+      "notes": [
+        "基础功能免费。",
+        "有没有付费会员说法不一：有文章说 Pro 约 ¥29–30 / 月，也有 2026 年 8 月的实测说 App Store 里没有内购订阅。以 App 里「我的 → 会员中心」为准。"
+      ],
+      "links": [
+        [
+          "官网",
+          "https://yuanbao.tencent.com"
+        ],
+        [
+          "腾讯混元（API）",
+          "https://console.cloud.tencent.com/hunyuan"
+        ]
+      ]
     },
     "zhipu": {
       "plans": {
-        "head": ["GLM Coding Plan", "连续包月", "积分额度（每 5 小时 / 每周）"],
+        "head": [
+          "套餐",
+          "连续包月",
+          "积分（5 小时 / 每周）"
+        ],
         "rows": [
-          ["Lite", "¥118", "2,000 / 10,000"],
-          ["Pro", "¥538", "12,000 / 60,000"],
-          ["Max", "¥1,078", "28,000 / 140,000"]
+          [
+            "Lite",
+            "¥118",
+            "2,000 / 10,000"
+          ],
+          [
+            "Pro",
+            "¥538",
+            "12,000 / 60,000"
+          ],
+          [
+            "Max",
+            "¥1,078",
+            "28,000 / 140,000"
+          ]
         ]
       },
-      "peakText": "GLM Coding Plan 按峰谷扣积分，高峰时段倍率更高。具体时段没有查到，请看官网套餐说明。",
-      "notes": ["2026 年 7 月 31 日改版为积分制。老用户仍可按旧价续订：Lite ¥49、Pro ¥149、Max ¥469。", "智谱清言网页版基础对话免费。"],
-      "links": [["智谱清言", "https://chatglm.cn"], ["开放平台", "https://open.bigmodel.cn"]],
-      "sources": ["https://finance.sina.com.cn/stock/t/2026-07-31/doc-iniksxpi1210399.shtml"]
+      "notes": [
+        "11 月 24 日至 12 月 24 日：GLM-5.3-Flash 的积分消耗再打 5 折。",
+        "每周额度从下单日起算 7 天；5 小时额度从开始使用起滚动刷新。",
+        "2026 年 7 月 31 日改版为积分制。老用户仍可按旧价续订：Lite ¥49、Pro ¥149、Max ¥469。",
+        "智谱清言网页版基础对话免费。"
+      ],
+      "links": [
+        [
+          "智谱清言",
+          "https://chatglm.cn"
+        ],
+        [
+          "开放平台",
+          "https://open.bigmodel.cn"
+        ]
+      ],
+      "sources": [
+        "https://docs.bigmodel.cn/cn/coding-plan/overview",
+        "https://finance.sina.com.cn/stock/t/2026-07-31/doc-iniksxpi1210399.shtml"
+      ],
+      "peak": {
+        "utcOffset": 480,
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "windows": [
+          [
+            "14:00",
+            "18:00"
+          ]
+        ],
+        "peakLabel": "高峰时段（按 1 倍扣积分）",
+        "offLabel": "非高峰（积分减半）",
+        "offShort": "非高峰时段，积分按 50% 扣",
+        "holidayNote": "这是 GLM Coding Plan 的规则。官方没说节假日怎么算，本工具按普通工作日处理。"
+      }
     },
     "claude-code": {
-      "notes": ["使用 Claude 的 Pro / Max / Ultra 套餐额度，也可以用 API Key 按量付费。", "下面的用量来自本机 ~/.claude/projects 里的记录，只统计这台电脑。"],
+      "notes": [
+        "使用 Claude 的 Pro / Max / Ultra 套餐额度，也可以用 API Key 按量付费。",
+        "下面的用量来自本机 ~/.claude/projects 里的记录，只统计这台电脑。"
+      ],
       "localUsage": "claude-code",
-      "links": [["安装说明", "https://docs.anthropic.com/en/docs/claude-code/setup"], ["套餐价格", "https://claude.com/pricing"]]
+      "links": [
+        [
+          "安装说明",
+          "https://docs.anthropic.com/en/docs/claude-code/setup"
+        ],
+        [
+          "套餐价格",
+          "https://claude.com/pricing"
+        ]
+      ]
     },
     "codex": {
-      "notes": ["Codex 桌面版已经并进 ChatGPT 桌面端（应用商店里的包名还叫 OpenAI.Codex），在左栏的 ChatGPT 里启动。", "这里只检测命令行版 codex。", "使用 ChatGPT 套餐里的额度。"],
-      "links": [["Codex", "https://openai.com/codex"], ["ChatGPT 套餐", "https://chatgpt.com/pricing"]]
+      "notes": [
+        "Codex 桌面版已经并进 ChatGPT 桌面端（应用商店里的包名还叫 OpenAI.Codex），在左栏的 ChatGPT 里启动。",
+        "这里只检测命令行版 codex。",
+        "使用 ChatGPT 套餐里的额度。"
+      ],
+      "links": [
+        [
+          "Codex",
+          "https://openai.com/codex"
+        ],
+        [
+          "ChatGPT 套餐",
+          "https://chatgpt.com/pricing"
+        ]
+      ]
     },
     "ollama": {
-      "notes": ["本地运行的模型不收费，只占用你的显卡和内存。"],
-      "links": [["模型库", "https://ollama.com/library"]]
+      "notes": [
+        "本地运行的模型不收费，只占用你的显卡和内存。"
+      ],
+      "links": [
+        [
+          "模型库",
+          "https://ollama.com/library"
+        ]
+      ]
     },
     "lmstudio": {
-      "notes": ["本地运行的模型不收费，只占用你的显卡和内存。"],
-      "links": [["模型库", "https://lmstudio.ai/models"]]
+      "notes": [
+        "本地运行的模型不收费，只占用你的显卡和内存。"
+      ],
+      "links": [
+        [
+          "模型库",
+          "https://lmstudio.ai/models"
+        ]
+      ]
     }
-  }
+  },
+  "cutoff": "2026 年 11 月 25 日"
 }

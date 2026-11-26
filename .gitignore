@@ -2,3 +2,15 @@ node_modules/
 dist/
 *.log
 .cache/
+
+# Files the installer drops if it is pointed at this folder by mistake.
+/*.exe
+/*.dll
+/*.pak
+/*.bin
+/*.dat
+/LICENSE.electron.txt
+/LICENSES.chromium.html
+/vk_swiftshader_icd.json
+/locales/
+/resources/

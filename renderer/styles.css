@@ -1,4 +1,4 @@
-/* Tokens from the Trailer design system (tokens.json). */
+﻿/* Tokens from the Trailer design system (tokens.json). */
 :root {
   --primary: #0070d1;
   --primary-pressed: #0064b7;
@@ -135,6 +135,10 @@ button { font: inherit; }
 .item .name { font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .item .sub { font-size: 12px; color: var(--mute); }
 .item.missing .icon, .item.missing .letter { opacity: 0.45; }
+/* Dark glyphs need a light plate on the black sidebar; light glyphs a dark plate on white. */
+.item .icon.tone-dark { background: #f5f7fa; padding: 3px; }
+.item.missing .icon.tone-dark { opacity: 0.7; }
+.hero .icon.tone-light { background: var(--charcoal); padding: 8px; }
 .dot { width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--link); flex: none; }
 .badge-new {
   font-size: 12px; font-weight: 500; line-height: 1; padding: 4px 8px;
@@ -186,11 +190,15 @@ h2 {
 .small { font-size: 14px; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-lg); }
-.card { background: var(--surface-card); border-radius: var(--radius-md); padding: var(--space-lg); }
+.card { background: var(--surface-card); border-radius: var(--radius-md); padding: var(--space-lg); min-width: 0; }
 .card.wide { grid-column: 1 / -1; }
 .card p { margin: 0 0 var(--space-xs); color: var(--body); }
 .card table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.card th, .card td:first-child { white-space: nowrap; }
+.table-wrap { overflow-x: auto; }
+.card td:first-child, .card td:nth-child(2) { white-space: nowrap; }
+.cutoff {
+  margin: calc(-1 * var(--space-md)) 0 var(--space-lg); font-size: 14px; color: var(--mute);
+}
 .card th { text-align: left; font-weight: 600; color: var(--ink); padding: 6px 8px 6px 0; }
 .card td { color: var(--body); padding: 6px 8px 6px 0; border-top: 1px solid var(--ash-light); vertical-align: top; }
 .card ul { margin: 0; padding-left: 20px; color: var(--body); }

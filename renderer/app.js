@@ -37,7 +37,7 @@ async function run(promise, okMsg) {
 }
 
 function iconHtml(e, cls = 'icon') {
-  if (e.icon) return `<img class="${cls}" src="${esc(e.icon)}" alt="">`;
+  if (e.icon) return `<img class="${cls}${e.iconTone ? ' tone-' + e.iconTone : ''}" src="${esc(e.icon)}" alt="">`;
   const letter = [...(e.name || '?')][0].toUpperCase();
   return `<span class="letter" aria-hidden="true">${esc(letter)}</span>`;
 }

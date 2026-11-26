@@ -42,9 +42,23 @@ function createWindow() {
 
   // Debug aid: LAUNCHER_SHOT=out.png [LAUNCHER_SELECT=id] saves a screenshot and quits.
   if (process.env.LAUNCHER_SHOT) {
+    const log = process.env.LAUNCHER_LOG;
+    if (log) {
+      fs.writeFileSync(log, '');
+      win.webContents.on('console-message', (ev, level, message) => {
+        const msg = ev?.message ?? message;
+        const lvl = ev?.level ?? level;
+        fs.appendFileSync(log, `[${lvl}] ${msg}\n`);
+      });
+    }
+    const size = (process.env.LAUNCHER_SIZE || '').match(/^(\d+)x(\d+)$/);
+    if (size) win.setSize(Number(size[1]), Number(size[2]));
     win.webContents.once('did-finish-load', async () => {
       await new Promise((r) => setTimeout(r, Number(process.env.LAUNCHER_WAIT || 9000)));
-      if (process.env.LAUNCHER_JS) await win.webContents.executeJavaScript(process.env.LAUNCHER_JS).catch(() => {});
+      const js = process.env.LAUNCHER_JS_FILE ? fs.readFileSync(process.env.LAUNCHER_JS_FILE, 'utf8') : process.env.LAUNCHER_JS;
+      if (js) {
+        await win.webContents.executeJavaScript(js).catch((e) => log && fs.appendFileSync(log, `[test-crash] ${e.message}\n`));
+      }
       await new Promise((r) => setTimeout(r, 800));
       const img = await win.webContents.capturePage();
       fs.writeFileSync(process.env.LAUNCHER_SHOT, img.toPNG());
